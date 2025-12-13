@@ -34,7 +34,7 @@ while g.running:
     score_surface = g.font.render(f"Score: {g.score}", False, (255, 255, 255))
     state_surface = g.font.render(f"State: {g.state}", False, (255, 255, 255))
     my_font = pygame.font.SysFont('Times New Roman', 48)   
-    text_surface = my_font.render("Game Over!", False, (255, 0, 0), (0, 0, 0))
+    text_surface = my_font.render("Game Over!", False, (255, 255, 255), (0, 0, 0))
     final_score_surface = my_font.render(f"Final Score: {g.score}", False, (255, 255, 255), (0, 0, 0))
     g.screen.fill((0, 0, 0))
     pygame.draw.rect(g.screen, "blue", (0, g.central, g.SCREEN_WIDTH, 4))

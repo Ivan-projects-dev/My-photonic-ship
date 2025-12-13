@@ -33,10 +33,10 @@ def handle(pressed_keys):
         if pressed_keys[K_x] and not x_pressed:
             x_pressed = True            
             g.stateZero = not g.stateZero
-            if not g.stateZero:
+            if g.stateZero:
                 g.ship.rect.top = 0
                 g.state = "|0>"
-            elif g.stateZero:
+            else:
                 g.ship.rect.top = g.central + 4
                 g.state = "|1>"
         elif not pressed_keys[K_x]:
@@ -68,11 +68,11 @@ def move(pressed_keys):
         if g.stateZero:          
             if g.ship.rect.top < 0:
                 g.ship.rect.top = 0
-            if g.ship.rect.top > g.central - g.ship.rect.height:
-                g.ship.rect.top = g.central - g.ship.rect.heightom_edge            
+            if g.ship.rect.top > g.central - 20:
+                g.ship.rect.top = g.central - 20            
         else:
             if g.ship.rect.top < g.central + 4:
                 g.ship.rect.top = g.central + 4
-            if g.ship.rect.top > g.SCREEN_HEIGHT - g.ship.rect.height:
-                g.ship.rect.top = g.SCREEN_HEIGHT - g.ship.rect.height
+            if g.ship.rect.top > g.SCREEN_HEIGHT - 20:
+                g.ship.rect.top = g.SCREEN_HEIGHT - 20
     return
