@@ -26,10 +26,11 @@ def updateShip(pressed_keys):
         g.ship.rect.bottom = g.SCREEN_HEIGHT // 2
 
 def teleportShip():
-    max_attempts = 100
-    for _ in range(max_attempts):
-        new_x = r.randint(30, g.SCREEN_WIDTH - 30)
-        new_y = r.randint(10, g.SCREEN_HEIGHT - 10)
-        g.ship.rect.center = (new_x, new_y)
-        if not pygame.sprite.spritecollideany(g.ship, g.enemies):
-            return 
+    if not g.superporition == True:
+        max_attempts = 100
+        for _ in range(max_attempts):
+            new_x = r.randint(30, g.SCREEN_WIDTH - 30)
+            new_y = r.randint(10, g.SCREEN_HEIGHT - 10)
+            g.ship.rect.center = (new_x, new_y)
+            if not pygame.sprite.spritecollideany(g.ship, g.enemies):
+                return 
