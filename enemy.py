@@ -19,4 +19,4 @@ def updateEnemies():
     for enemy in g.enemies:
         enemy.rect.move_ip(-enemy.speed, 0)
         if enemy.rect.right < 0:
-            enemy.kill()
+            enemy.kill()            

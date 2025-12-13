@@ -44,9 +44,19 @@ def handle(pressed_keys):
 
     if pressed_keys[K_h] and not h_pressed:
         regime.quantum()
+        match g.state:
+            case "|0>":
+                g.state == "|+>"
+            case "|1>":
+                g.state == "|->" 
         h_pressed = True
     elif not pressed_keys[K_h]:
         regime.classical()
+        match g.state:
+            case "|+>":
+                g.state == "|0>"
+            case "|->":
+                g.state == "|1>" 
         h_pressed = False
     return
 
