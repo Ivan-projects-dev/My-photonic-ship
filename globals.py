@@ -1,10 +1,10 @@
 import pygame
 
 score = 0
-SCREEN_WIDTH = SCREEN_HEIGHT = screen = central = there_is_message = running = space_pressed = f_pressed = r_pressed = x_pressed = stateZero = freeze_timer = FREEZE_DURATION = ADDENEMY = CREATING_ENEMY_TIME_INTERVAL = Bullets = ship = all_sprites = enemies = None
+state = SCREEN_WIDTH = SCREEN_HEIGHT = screen = central = there_is_message = running = space_pressed = f_pressed = r_pressed = x_pressed = stateZero = freeze_timer = FREEZE_DURATION = ADDENEMY = CREATING_ENEMY_TIME_INTERVAL = Bullets = ship = all_sprites = enemies = None
 
 def setup():
-    global score, SCREEN_WIDTH, SCREEN_HEIGHT, screen, font, score_surface, central, there_is_message, running, space_pressed, f_pressed, r_pressed, x_pressed, stateZero, freeze_timer, FREEZE_DURATION, ADDENEMY, CREATING_ENEMY_TIME_INTERVAL, bullets, ship, all_sprites, enemies
+    global state, score, SCREEN_WIDTH, SCREEN_HEIGHT, screen, font, score_surface, central, there_is_message, running, space_pressed, f_pressed, r_pressed, x_pressed, stateZero, freeze_timer, FREEZE_DURATION, ADDENEMY, CREATING_ENEMY_TIME_INTERVAL, bullets, ship, all_sprites, enemies
     SCREEN_WIDTH = 600
     SCREEN_HEIGHT = 600
     score = 0
@@ -17,6 +17,7 @@ def setup():
     f_pressed = False
     r_pressed = False
     x_pressed = False
+    state = "|0>"
     stateZero = True
     freeze_timer = 0
     FREEZE_DURATION = 60 

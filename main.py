@@ -8,7 +8,6 @@ from pygame.locals import (K_ESCAPE, K_SPACE, K_x, K_r, K_f)
 
 pygame.init()
 g.setup()
-
 g.ship.surf = pygame.Surface((60, 20))
 g.ship.surf.fill((170, 255, 0))
 g.ship.rect = g.ship.surf.get_rect()
@@ -56,15 +55,18 @@ while g.running:
         if not g.stateZero:
             g.ship.rect.top = 0
             g.stateZero = True
+            g.state = "|0>"
         else:
             g.ship.rect.top = g.SCREEN_HEIGHT // 2 
             g.stateZero = False
+            g.state = "|1>"
     elif not pressed_keys[K_x]:
         g.x_pressed = False
     
     ship.updateShip(pressed_keys)
     g.score += 1
     score_surface = g.font.render(f"Score: {g.score}", False, (255, 255, 255))
+    state_surface = g.font.render(f"State: {g.state}", False, (255, 255, 255))
     my_font = pygame.font.SysFont('Times New Roman', 48)   
     text_surface = my_font.render("Game Over!", False, (255, 0, 0), (0, 0, 0))
     final_score_surface = my_font.render(f"Final Score: {g.score}", False, (255, 255, 255), (0, 0, 0))
@@ -83,6 +85,7 @@ while g.running:
         g.screen.blit(entity.surf, entity.rect)
     
     g.screen.blit(score_surface, (10, 10))
+    g.screen.blit(state_surface, (450, 10))
 
     if g.freeze_timer > 0:
         freeze_surface = g.font.render(f"FREEZE: {g.freeze_timer // 30 + 1}s", False, (0, 255, 255))
