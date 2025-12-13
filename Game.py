@@ -28,8 +28,10 @@ def updateShip(pressed_keys):
         ship.rect.left = 0
     if ship.rect.right > SCREEN_WIDTH:
         ship.rect.right = SCREEN_WIDTH
-    if ship.rect.top <= 0:
+    if stateZero and ship.rect.top <= 0:
         ship.rect.top = 0
+    elif not stateZero and ship.rect.top <= (SCREEN_HEIGHT // 2) - 2:
+        ship.rect.top = (SCREEN_HEIGHT // 2) - 3
     if not stateZero and ship.rect.bottom >= SCREEN_HEIGHT:
         ship.rect.bottom = SCREEN_HEIGHT
     elif stateZero and ship.rect.bottom >= SCREEN_HEIGHT // 2:
