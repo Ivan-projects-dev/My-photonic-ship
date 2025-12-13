@@ -14,3 +14,7 @@ freeze_timer = 0
 FREEZE_DURATION = 60 
 ADDENEMY = pygame.USEREVENT + 1
 CREATING_ENEMY_TIME_INTERVAL = 250
+bullets = pygame.sprite.Group()
+ship = pygame.sprite.Sprite()
+all_sprites = pygame.sprite.Group()
+enemies = pygame.sprite.Group()
