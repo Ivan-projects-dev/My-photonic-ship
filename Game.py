@@ -1,15 +1,15 @@
-import pygame    
-import random
-from pygame.locals import (
+import pygame # pyright: ignore[reportMissingImports]
+import random as r 
+from pygame.locals import (  # pyright: ignore[reportMissingImports]
     K_UP,
     K_DOWN,
     K_LEFT,
     K_RIGHT,
     K_ESCAPE,
 )
-
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 320
+ 
+SCREEN_WIDTH = 600
+SCREEN_HEIGHT = 600
 pygame.init()
 screen = pygame.display.set_mode([SCREEN_WIDTH, SCREEN_HEIGHT])
 ship = pygame.sprite.Sprite()
@@ -64,10 +64,10 @@ def createEnemy():
     enemy = pygame.sprite.Sprite()
     enemy.surf = pygame.Surface((20, 10))
     enemy.surf.fill((255, 0, 0))
-    enemy_X = random.randint(SCREEN_WIDTH + 20, SCREEN_WIDTH + 100)
-    enemy_Y = random.randint(0, SCREEN_HEIGHT)
+    enemy_X = r.randint(SCREEN_WIDTH + 20, SCREEN_WIDTH + 100)
+    enemy_Y = r.randint(0, SCREEN_HEIGHT)
     enemy.rect = enemy.surf.get_rect(center=(enemy_X, enemy_Y))
-    enemy.speed = random.randint(5, 20)
+    enemy.speed = r.randint(5, 20)
     enemies.add(enemy)
     all_sprites.add(enemy)
 
@@ -90,11 +90,11 @@ def checkBulletCollisions():
 def teleportShip():
     max_attempts = 100
     for _ in range(max_attempts):
-        new_x = random.randint(30, SCREEN_WIDTH - 30)
-        new_y = random.randint(10, SCREEN_HEIGHT - 10)
+        new_x = r.randint(30, SCREEN_WIDTH - 30)
+        new_y = r.randint(10, SCREEN_HEIGHT - 10)
         ship.rect.center = (new_x, new_y)
         if not pygame.sprite.spritecollideany(ship, enemies):
-            return  # Safe position found
+            return 
 
 there_is_message = False
 running = True
@@ -102,7 +102,7 @@ space_pressed = False
 f_pressed = False
 r_pressed = False
 freeze_timer = 0
-FREEZE_DURATION = 60  # 2 seconds at 30 FPS
+FREEZE_DURATION = 60  
 
 while running:
     for event in pygame.event.get():
@@ -143,7 +143,10 @@ while running:
     updateShip(pressed_keys)
     score += 1
     screen.fill((0, 0, 0))
-    
+
+    rect_y = (SCREEN_HEIGHT / 2) - (4 / 2) # Center position minus half the height
+    pygame.draw.rect(screen, "blue", (0, rect_y, SCREEN_WIDTH, 4))
+    pygame.display.update()
     if pygame.sprite.spritecollideany(ship, enemies):
         ship.kill()
         running = False
