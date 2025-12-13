@@ -2,14 +2,9 @@ import globals as g
 import regime 
 import ship
 import bullet
-from pygame.locals import (K_ESCAPE, K_SPACE, K_x, K_r, K_f, K_h)
+from pygame.locals import (K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, K_SPACE, K_x, K_r, K_f, K_h)
 
-space_pressed = False
-f_pressed = False
-r_pressed = False
-superporition = False
-x_pressed = False
-h_pressed = False
+space_pressed = f_pressed = r_pressed = superporition = x_pressed = h_pressed = False
 
 def handle(pressed_keys):
     global space_pressed, f_pressed, r_pressed, superporition, x_pressed, h_pressed
@@ -30,7 +25,7 @@ def handle(pressed_keys):
             f_pressed = False        
 
         if pressed_keys[K_r] and not r_pressed:
-            ship.teleportShip()
+            ship.teleport()
             r_pressed = True
         elif not pressed_keys[K_r]:
             r_pressed = False     
@@ -52,4 +47,27 @@ def handle(pressed_keys):
     elif not pressed_keys[K_h]:
         regime.classical()
         h_pressed = False
+    return
+
+def move(pressed_keys):
+    if pressed_keys[K_UP]:
+        g.ship.rect.move_ip(0, -5)
+    if pressed_keys[K_DOWN]:
+        g.ship.rect.move_ip(0, 5)
+    if pressed_keys[K_LEFT]:
+        g.ship.rect.move_ip(-5, 0)
+    if pressed_keys[K_RIGHT]:
+        g.ship.rect.move_ip(5, 0)
+    if g.ship.rect.left < 0:
+        g.ship.rect.left = 0
+    if g.ship.rect.right > g.SCREEN_WIDTH:
+        g.ship.rect.right = g.SCREEN_WIDTH
+    if g.stateZero and g.ship.rect.top <= 0:
+        g.ship.rect.top = 0
+    elif not g.stateZero and g.ship.rect.top <= (g.SCREEN_HEIGHT // 2) - 2:
+        g.ship.rect.top = (g.SCREEN_HEIGHT // 2) - 3
+    if not g.stateZero and g.ship.rect.bottom >= g.SCREEN_HEIGHT:
+        g.ship.rect.bottom = g.SCREEN_HEIGHT
+    elif g.stateZero and g.ship.rect.bottom >= g.SCREEN_HEIGHT // 2:
+        g.ship.rect.bottom = g.SCREEN_HEIGHT // 2
     return

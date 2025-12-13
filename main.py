@@ -30,7 +30,7 @@ while g.running:
     
     pressed_keys = pygame.key.get_pressed()
     keypress.handle(pressed_keys)       
-    ship.updateShip(pressed_keys)
+    keypress.move(pressed_keys)
     g.score += 1
     score_surface = g.font.render(f"Score: {g.score}", False, (255, 255, 255))
     state_surface = g.font.render(f"State: {g.state}", False, (255, 255, 255))
