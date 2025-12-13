@@ -30,8 +30,10 @@ def updateShip(pressed_keys):
         ship.rect.right = SCREEN_WIDTH
     if ship.rect.top <= 0:
         ship.rect.top = 0
-    if ship.rect.bottom >= SCREEN_HEIGHT:
+    if not stateZero and ship.rect.bottom >= SCREEN_HEIGHT:
         ship.rect.bottom = SCREEN_HEIGHT
+    elif stateZero and ship.rect.bottom >= SCREEN_HEIGHT // 2:
+        ship.rect.bottom = SCREEN_HEIGHT // 2
 
 def createBullet():
     bullet = pygame.sprite.Sprite()
