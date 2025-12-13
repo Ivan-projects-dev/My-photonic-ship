@@ -17,8 +17,7 @@ def updateBullets():
             bullet.kill()
 
 def checkBulletCollisions():
-    g.score
-    for bullet in g.bullets:
+    for bullet in g.bullets: 
         hit_enemies = pygame.sprite.spritecollide(bullet, g.enemies, True)
         if hit_enemies:
             bullet.kill()
