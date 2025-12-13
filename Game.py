@@ -1,12 +1,7 @@
 import pygame # pyright: ignore[reportMissingImports]
 import random as r 
 from pygame.locals import (  # pyright: ignore[reportMissingImports]
-    K_UP,
-    K_DOWN,
-    K_LEFT,
-    K_RIGHT,
-    K_ESCAPE,
-)
+    K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ESCAPE, K_SPACE, K_x, K_r, K_f)
  
 SCREEN_WIDTH = 600
 SCREEN_HEIGHT = 600
@@ -101,6 +96,8 @@ running = True
 space_pressed = False
 f_pressed = False
 r_pressed = False
+x_pressed = False
+stateZero = True
 freeze_timer = 0
 FREEZE_DURATION = 60  
 
@@ -121,32 +118,43 @@ while running:
     pressed_keys = pygame.key.get_pressed()
     if pressed_keys[K_ESCAPE]:
         running = False
-    
-    if pressed_keys[pygame.K_SPACE] and not space_pressed:
+
+    if pressed_keys[K_SPACE] and not space_pressed:
         createBullet()
         space_pressed = True
-    elif not pressed_keys[pygame.K_SPACE]:
+    elif not pressed_keys[K_SPACE]:
         space_pressed = False
     
-    if pressed_keys[pygame.K_f] and not f_pressed:
+    if pressed_keys[K_f] and not f_pressed:
         freeze_timer = FREEZE_DURATION
         f_pressed = True
-    elif not pressed_keys[pygame.K_f]:
+    elif not pressed_keys[K_f]:
         f_pressed = False
     
-    if pressed_keys[pygame.K_r] and not r_pressed:
+    if pressed_keys[K_r] and not r_pressed:
         teleportShip()
         r_pressed = True
-    elif not pressed_keys[pygame.K_r]:
+    elif not pressed_keys[K_r]:
         r_pressed = False
         
+    if pressed_keys[K_x] and not x_pressed:
+        x_pressed = True
+        if not stateZero:
+            ship.rect.top = 0
+            stateZero = True
+        else:
+            ship.rect.top = SCREEN_HEIGHT // 2 
+            stateZero = False
+    elif not pressed_keys[K_x]:
+        x_pressed = False
+    
     updateShip(pressed_keys)
     score += 1
     screen.fill((0, 0, 0))
-
     rect_y = (SCREEN_HEIGHT / 2) - (4 / 2) # Center position minus half the height
     pygame.draw.rect(screen, "blue", (0, rect_y, SCREEN_WIDTH, 4))
     pygame.display.update()
+
     if pygame.sprite.spritecollideany(ship, enemies):
         ship.kill()
         running = False
