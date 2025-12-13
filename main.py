@@ -4,8 +4,7 @@ import globals as g
 import bullet
 import enemy
 import ship
-import regime
-from pygame.locals import (K_ESCAPE, K_SPACE, K_x, K_r, K_f, K_h)
+import keypress
 
 pygame.init()
 g.setup()
@@ -30,41 +29,7 @@ while g.running:
         g.freeze_timer -= 1
     
     pressed_keys = pygame.key.get_pressed()
-    
-    if not g.superporition == True:    
-        if pressed_keys[K_ESCAPE]:
-            g.running = False
-        if pressed_keys[K_SPACE] and not g.space_pressed:
-            bullet.createBullet()
-            g.space_pressed = True
-        elif not pressed_keys[K_SPACE]:
-            g.space_pressed = False        
-        if pressed_keys[K_f] and not g.f_pressed:
-            g.freeze_timer = g.FREEZE_DURATION
-            g.f_pressed = True
-        elif not pressed_keys[K_f]:
-            g.f_pressed = False        
-        if pressed_keys[K_r] and not g.r_pressed:
-            ship.teleportShip()
-            g.r_pressed = True
-        elif not pressed_keys[K_r]:
-            g.r_pressed = False            
-        if pressed_keys[K_x] and not g.x_pressed:
-            g.x_pressed = True
-            if not g.stateZero:
-                g.ship.rect.top = 0
-                g.state = "|0>"
-            elif g.stateZero:
-                g.ship.rect.top = g.SCREEN_HEIGHT // 2 
-                g.state = "|1>"
-        elif not pressed_keys[K_x]:
-            g.x_pressed = False
-    
-    if pressed_keys[K_h] and not g.h_pressed:
-        regime.quantum()
-    elif not pressed_keys[K_h]:
-        regime.classical()
-
+    keypress.handle(pressed_keys)       
     ship.updateShip(pressed_keys)
     g.score += 1
     score_surface = g.font.render(f"Score: {g.score}", False, (255, 255, 255))

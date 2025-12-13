@@ -1,7 +1,6 @@
 import globals as g
 
 def quantum():    
-    g.h_pressed = True
     g.superporition = True
     match g.state:
         case "|0>":
@@ -15,6 +14,5 @@ def quantum():
     return
 
 def classical():
-    g.x_pressed = False
     g.superporition = False
     return
