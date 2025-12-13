@@ -64,12 +64,15 @@ def move(pressed_keys):
             g.ship.rect.left = 0
         if g.ship.rect.right > g.SCREEN_WIDTH:
             g.ship.rect.right = g.SCREEN_WIDTH
-        if g.stateZero and g.ship.rect.top <= 0:
-            g.ship.rect.top = 0
-        elif not g.stateZero and g.ship.rect.top >= g.central + 2:
-            g.ship.rect.top = g.central
-        if not g.stateZero and g.ship.rect.bottom >= g.SCREEN_HEIGHT:
-            g.ship.rect.bottom = g.SCREEN_HEIGHT
-        elif g.stateZero and g.ship.rect.bottom >= g.central:
-            g.ship.rect.bottom = g.central
+
+        if g.stateZero:          
+            if g.ship.rect.top < 0:
+                g.ship.rect.top = 0
+            if g.ship.rect.top > g.central - g.ship.rect.height:
+                g.ship.rect.top = g.central - g.ship.rect.heightom_edge            
+        else:
+            if g.ship.rect.top < g.central + 4:
+                g.ship.rect.top = g.central + 4
+            if g.ship.rect.top > g.SCREEN_HEIGHT - g.ship.rect.height:
+                g.ship.rect.top = g.SCREEN_HEIGHT - g.ship.rect.height
     return
