@@ -3,7 +3,6 @@ import random as r
 import globals as g
 import bullet
 import enemy
-import ship
 import keypress
 
 pygame.init()

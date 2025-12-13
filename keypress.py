@@ -31,12 +31,13 @@ def handle(pressed_keys):
             r_pressed = False     
 
         if pressed_keys[K_x] and not x_pressed:
-            x_pressed = True
+            x_pressed = True            
+            g.stateZero = not g.stateZero
             if not g.stateZero:
                 g.ship.rect.top = 0
                 g.state = "|0>"
             elif g.stateZero:
-                g.ship.rect.top = g.SCREEN_HEIGHT // 2 
+                g.ship.rect.top = g.central + 4
                 g.state = "|1>"
         elif not pressed_keys[K_x]:
             g.x_pressed = False
@@ -50,24 +51,25 @@ def handle(pressed_keys):
     return
 
 def move(pressed_keys):
-    if pressed_keys[K_UP]:
-        g.ship.rect.move_ip(0, -5)
-    if pressed_keys[K_DOWN]:
-        g.ship.rect.move_ip(0, 5)
-    if pressed_keys[K_LEFT]:
-        g.ship.rect.move_ip(-5, 0)
-    if pressed_keys[K_RIGHT]:
-        g.ship.rect.move_ip(5, 0)
-    if g.ship.rect.left < 0:
-        g.ship.rect.left = 0
-    if g.ship.rect.right > g.SCREEN_WIDTH:
-        g.ship.rect.right = g.SCREEN_WIDTH
-    if g.stateZero and g.ship.rect.top <= 0:
-        g.ship.rect.top = 0
-    elif not g.stateZero and g.ship.rect.top <= (g.SCREEN_HEIGHT // 2) - 2:
-        g.ship.rect.top = (g.SCREEN_HEIGHT // 2) - 3
-    if not g.stateZero and g.ship.rect.bottom >= g.SCREEN_HEIGHT:
-        g.ship.rect.bottom = g.SCREEN_HEIGHT
-    elif g.stateZero and g.ship.rect.bottom >= g.SCREEN_HEIGHT // 2:
-        g.ship.rect.bottom = g.SCREEN_HEIGHT // 2
+    if not g.superporition == True:
+        if pressed_keys[K_UP]:
+            g.ship.rect.move_ip(0, -5)
+        if pressed_keys[K_DOWN]:
+            g.ship.rect.move_ip(0, 5)
+        if pressed_keys[K_LEFT]:
+            g.ship.rect.move_ip(-5, 0)
+        if pressed_keys[K_RIGHT]:
+            g.ship.rect.move_ip(5, 0)
+        if g.ship.rect.left < 0:
+            g.ship.rect.left = 0
+        if g.ship.rect.right > g.SCREEN_WIDTH:
+            g.ship.rect.right = g.SCREEN_WIDTH
+        if g.stateZero and g.ship.rect.top <= 0:
+            g.ship.rect.top = 0
+        elif not g.stateZero and g.ship.rect.top >= g.central + 2:
+            g.ship.rect.top = g.central
+        if not g.stateZero and g.ship.rect.bottom >= g.SCREEN_HEIGHT:
+            g.ship.rect.bottom = g.SCREEN_HEIGHT
+        elif g.stateZero and g.ship.rect.bottom >= g.central:
+            g.ship.rect.bottom = g.central
     return

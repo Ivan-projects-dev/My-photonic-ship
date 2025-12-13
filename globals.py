@@ -9,7 +9,7 @@ def setup():
     score = 0
     screen = pygame.display.set_mode([SCREEN_WIDTH, SCREEN_HEIGHT])
     font = pygame.font.SysFont('Times New Roman', 30)
-    central = (SCREEN_HEIGHT / 2) - (4 / 2) # Center position minus half the height
+    central = (SCREEN_HEIGHT // 2) # Center position minus half the height
     there_is_message = False
     running = True
     state = "|0>"
